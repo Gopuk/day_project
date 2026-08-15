@@ -8,16 +8,28 @@ $local = (git rev-parse HEAD).Trim()
 if (-not $local) { Write-Error "Failed to read local HEAD"; exit 1 }
 
 Write-Output "Fetching remote refs (shallow)..."
-git fetch origin --depth=1 2>$null
+try {
+    git fetch origin --depth=1 2>$null
+} catch {
+    # ignore fetch errors
+}
 
 Write-Output "Reading remote HEAD..."
-$remoteLine = git ls-remote origin HEAD 2>$null
-if (-not $remoteLine) {
-    $remoteLine = git ls-remote origin refs/heads/main 2>$null
+$remote = $null
+try {
+    $remote = (git ls-remote origin HEAD 2>$null | ForEach-Object { $_ -split "\t" })[0]
+} catch {
+    $remote = $null
 }
-if (-not $remoteLine) { Write-Error "Failed to read remote HEAD from origin"; exit 2 }
+if (-not $remote) {
+    try {
+        $remote = (git ls-remote origin refs/heads/main 2>$null | ForEach-Object { $_ -split "\t" })[0]
+    } catch {
+        $remote = $null
+    }
+}
 
-$remote = $remoteLine.Split("`t")[0].Trim()
+if (-not $remote) { Write-Error "Failed to read remote HEAD from origin (repo may not exist)"; exit 2 }
 
 Write-Output "Local HEAD : $local"
 Write-Output "Remote HEAD: $remote"
