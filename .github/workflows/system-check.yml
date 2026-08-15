@@ -39,6 +39,18 @@ jobs:
         run: |
           curl -sS http://127.0.0.1:8000/system-check -o system-check.json || (cat uvicorn.log && exit 1)
 
+      - name: Fetch portal HTML
+        run: |
+          curl -sS http://127.0.0.1:8000/portal -o portal.html || (cat uvicorn.log && exit 1)
+
+      - name: Fail if fallback pipeline detected
+        run: |
+          if grep -q "Pipeline: chroma" portal.html; then
+            echo "Chroma pipeline present"
+          else
+            echo "Portal does not report 'Pipeline: chroma' — failing CI to prevent deploy" && cat portal.html && exit 1
+          fi
+
       - name: Upload system check artifact
         uses: actions/upload-artifact@v4
         with:
