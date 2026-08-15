@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{{ hero.title }}</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+      .hero { background:#0b3d91; color: white; padding: 40px 20px; }
+      .container { padding: 20px; max-width: 1000px; margin: 0 auto; }
+      .grid { display:flex; gap:16px; }
+      .card { background:#fff; border-radius:8px; padding:16px; box-shadow:0 1px 4px rgba(0,0,0,0.1); flex:1 }
+      .card img{ max-width:100%; border-radius:6px }
+      .facts { display:flex; gap:12px; flex-direction:column }
+    </style>
+  </head>
+  <body>
+    <section class="hero">
+      <div class="container">
+        <h1>{{ hero.title }}</h1>
+        <p>{{ hero.tagline }}</p>
+        <div style="margin-top:12px">
+          {% set pipeline = pipeline_used if pipeline_used is defined else (pipeline if pipeline is defined else 'unknown') %}
+          {% if pipeline == 'chroma' or pipeline == 'Chroma/LangChain' %}
+            <span style="background:#1e7e34;color:#fff;padding:6px 10px;border-radius:6px;font-weight:600">Powered by Chroma</span>
+          {% elif pipeline == 'simple_rag' or pipeline == 'SimpleRAG' %}
+            <span style="background:#f59e0b;color:#fff;padding:6px 10px;border-radius:6px;font-weight:600">Fallback: SimpleRAG</span>
+          {% else %}
+            <span style="background:#6b7280;color:#fff;padding:6px 10px;border-radius:6px;font-weight:600">Pipeline: {{ pipeline }}</span>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    <main class="container">
+      <h2>Historical Facts</h2>
+      <div class="facts">
+        {% for f in facts %}
+        <div class="card">
+          <h3>{{ f.title }}</h3>
+          <p>{{ f.body }}</p>
+        </div>
+        {% endfor %}
+      </div>
+
+      <h2 style="margin-top:24px">Technical Articles</h2>
+      <div class="grid">
+        {% for a in articles %}
+        <div class="card">
+          <img src="{{ a.image }}" alt="{{ a.title }}" />
+          <h4>{{ a.title }}</h4>
+        </div>
+        {% endfor %}
+      </div>
+    </main>
+  </body>
+</html>

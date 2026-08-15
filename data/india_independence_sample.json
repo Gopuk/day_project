@@ -1,0 +1,32 @@
+[
+  {
+    "year": 1857,
+    "title": "First War of Independence",
+    "description": "Also called the Sepoy Mutiny; early rebellion against British rule."
+  },
+  {
+    "year": 1885,
+    "title": "Formation of Indian National Congress",
+    "description": "Political organisation aimed at greater Indian participation in governance."
+  },
+  {
+    "year": 1919,
+    "title": "Jallianwala Bagh Massacre",
+    "description": "A massacre that galvanized the independence movement."
+  },
+  {
+    "year": 1930,
+    "title": "Salt March",
+    "description": "Gandhi's nonviolent protest against the salt tax."
+  },
+  {
+    "year": 1942,
+    "title": "Quit India Movement",
+    "description": "Mass protest demanding an end to British rule."
+  },
+  {
+    "year": 1947,
+    "title": "Independence and Partition",
+    "description": "India gains independence on August 15, 1947; partition creates Pakistan."
+  }
+]
