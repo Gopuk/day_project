@@ -12,6 +12,19 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Verify pushed commit
+        continue-on-error: true
+        run: |
+          git fetch origin ${GITHUB_REF} --depth=1 || true
+          remote_sha=$(git rev-parse origin/${{ github.ref_name }} 2>/dev/null || git ls-remote origin refs/heads/${{ github.ref_name }} | cut -f1)
+          echo "Remote HEAD: $remote_sha"
+          echo "Workflow SHA: $GITHUB_SHA"
+          if [ "$remote_sha" != "$GITHUB_SHA" ]; then
+            echo "::warning::Remote HEAD ($remote_sha) != workflow SHA ($GITHUB_SHA)"
+          else
+            echo "OK: remote and workflow SHA match"
+          fi
+
       - name: Setup Python
         uses: actions/setup-python@v4
         with:
